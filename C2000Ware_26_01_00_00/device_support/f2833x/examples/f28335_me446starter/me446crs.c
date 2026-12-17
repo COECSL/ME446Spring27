@@ -60,6 +60,7 @@
 #include <string.h>
 #include <math.h>
 #include <limits.h>
+#include <stdint.h>
 #include "DSP28x_Project.h"     // Device Headerfile and Examples Include File
 #include "DSP2833x_Device.h"
 
@@ -90,6 +91,7 @@ void updateData(void);
 void releaseBrk(void);
 void control(void);
 void printing(void);
+void BetterSerialPlotter(void);
 
 extern int UARTprint;
 //float printtheta1motor = 0;

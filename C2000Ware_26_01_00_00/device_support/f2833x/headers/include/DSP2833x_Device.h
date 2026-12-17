@@ -115,12 +115,14 @@ extern cregister volatile unsigned int IER;
 // For Portability, User Is Recommended To Use Following Data Type Size
 // Definitions For 16-bit and 32-Bit Signed/Unsigned Integers:
 //
+// Dan Block 12/8/26  Changed int to short for 25.11.0 compiler
+// If changing to 25.11.1, and probably higher, change short back to int
 #ifndef DSP28_DATA_TYPES
 #define DSP28_DATA_TYPES
-typedef int                int16;
+typedef short              int16;
 typedef long               int32;
 typedef long long          int64;
-typedef unsigned int       Uint16;
+typedef unsigned short     Uint16;
 typedef unsigned long      Uint32;
 typedef unsigned long long Uint64;
 typedef float              float32;

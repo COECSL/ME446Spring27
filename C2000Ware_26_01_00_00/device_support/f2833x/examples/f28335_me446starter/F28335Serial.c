@@ -12,6 +12,7 @@
 #include <string.h>
 #include <math.h>
 #include <limits.h>
+#include <stdint.h>
 
 #include "DSP28x_Project.h"     // Device Headerfile and Examples Include File
 #include <buffer.h>
@@ -791,5 +792,16 @@ uint16_t serial_printf(serialSCIA_t *s, char *fmt, ...)
     return serial_sendSCIA(s,serial_printf_bufSCIA,strlen(serial_printf_bufSCIA));
 }
 
+// SerialB BetterSerialPlotter
+char serial_printf_bufSCIB[BUF_SIZESCIB];
 
+uint16_t serialB_printf(serialSCIB_t *s, char *fmt, ...)
+{
+    va_list ap;
 
+    va_start(ap,fmt);
+    vsprintf(serial_printf_bufSCIB,fmt,ap);
+    va_end(ap);
+
+    return serial_sendSCIB(s,serial_printf_bufSCIB,strlen(serial_printf_bufSCIB));
+}

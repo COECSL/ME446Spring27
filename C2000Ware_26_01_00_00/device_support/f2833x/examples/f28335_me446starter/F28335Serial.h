@@ -57,6 +57,7 @@ uint16_t serial_printf(serialSCIA_t *s, char *fmt, ...);
 uint16_t init_serialSCIB(serialSCIB_t *s, Uint32 baud);
 void uninit_serialSCIB(serialSCIB_t *s);
 uint16_t serial_sendSCIB(serialSCIB_t *s, char *data, Uint16 len);
+uint16_t serialB_printf(serialSCIB_t *s, char *fmt, ...);
 
 uint16_t init_serialSCIC(serialSCIC_t *s, Uint32 baud);
 void uninit_serialSCIC(serialSCIC_t *s);
