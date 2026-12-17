@@ -94,6 +94,7 @@ void printing(void);
 void BetterSerialPlotter(void);
 
 extern int UARTprint;
+extern int SendBetterSerialPlotter;
 //float printtheta1motor = 0;
 //float printtheta2motor = 0;
 //float printtheta3motor = 0;
@@ -439,8 +440,10 @@ void mains_code(void) {
         if (UARTprint == 1){
             UARTprint = 0;
             printing();
-            //            serial_printf(&SerialA, "%.2f %.2f,%.2f   \n\r",printtheta1motor*180/PI,printtheta2motor*180/PI,printtheta3motor*180/PI);
-
+        }
+        if (SendBetterSerialPlotter == 1){
+            SendBetterSerialPlotter = 0;
+            BetterSerialPlotter();
         }
         if (MatlabCommand == 1) {
             MatlabCommand = 0;
